@@ -161,22 +161,7 @@ namespace ReportGenerator.Controllers
                                 throw new Exception("File " + newFilePath + " was not created. Error message: " +
                                                     response);
                             byte[] bytes = await System.IO.File.ReadAllBytesAsync(newFilePath);
-                            MediaTypeHeaderValue mediaType;
-                            switch (format)
-                            {
-                                case "pdf":
-                                    mediaType = new MediaTypeHeaderValue("application/pdf");
-                                    break;
-                                case "html":
-                                    mediaType = new MediaTypeHeaderValue("text/html");
-                                    break;
-                                case "txt":
-                                    mediaType = new MediaTypeHeaderValue("text/plain; charset=utf-8");
-                                    break;
-                                default:
-                                    throw new Exception("Unknown media type");
-                            }
-                            result = new FileContentResult(bytes, mediaType)
+                            result = new FileContentResult(bytes, FormatConverter.GetMediaType(format))
                             {
                                 FileDownloadName = fileName + "." + format
                             };

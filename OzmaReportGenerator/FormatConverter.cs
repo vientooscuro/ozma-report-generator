@@ -3,11 +3,20 @@ using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Net.Http.Headers;
 
 namespace ReportGenerator
 {
     public static class FormatConverter
     {
+        public static MediaTypeHeaderValue GetMediaType(string format) => format switch
+        {
+            "pdf" => MediaTypeHeaderValue.Parse("application/pdf"),
+            "html" => MediaTypeHeaderValue.Parse("text/html"),
+            "txt" => MediaTypeHeaderValue.Parse("text/plain; charset=utf-8"),
+            _ => throw new ArgumentOutOfRangeException(nameof(format), format, "Unknown media type"),
+        };
+
         public static async Task<int> WaitForExitAsync(this Process process, CancellationToken cancellationToken = default(CancellationToken))
         {
             var tcs = new TaskCompletionSource<int>();
